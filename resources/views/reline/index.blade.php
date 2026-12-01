@@ -106,7 +106,7 @@
 {{-- ============ WELCOME ============ --}}
 <section class="ut-section">
     <div class="container">
-        <div class="row align-items-center g-5">
+        <div class="row align-items-center gy-5">
             <div class="col-lg-6">
                 <div class="ut-media" data-aos="fade-right">
                     <div class="ut-media__ring" aria-hidden="true"></div>

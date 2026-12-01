@@ -41,7 +41,8 @@
 
 /* ---------- Base ---------- */
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-body.ut-body { font-family: var(--ut-font); color: var(--ut-text); background: var(--ut-white); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+/* overflow-x: clip stops decorative elements from adding a horizontal scrollbar (unlike hidden, it does not create a scroll container). */
+body.ut-body { overflow-x: clip; font-family: var(--ut-font); color: var(--ut-text); background: var(--ut-white); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 .ut-body h1, .ut-body h2, .ut-body h3, .ut-body h4, .ut-body h5, .ut-body h6 { font-family: var(--ut-font); color: var(--ut-navy); letter-spacing: -.02em; font-weight: 800; }
 .ut-body a { transition: color .3s var(--ut-ease); }
 .ut-body ::selection { background: rgba(var(--ut-green-rgb), .2); color: var(--ut-navy); }
@@ -628,10 +629,30 @@ textarea.ut-input { min-height: 130px; resize: vertical; }
     .ut-nav__link::after { left: 9px; right: 9px; }
     .ut-header__track span { display: none; }
 }
-@media (max-width: 1199px) {
+/* Laptops and scaled displays: keep the full menu by shrinking logo and links */
+@media (min-width: 1024px) and (max-width: 1280px) {
+    .ut-header .container { gap: 14px; min-height: 92px; }
+    .ut-logo img { width: 84px; height: 84px; }
+    .ut-header.is-sticky .ut-logo img { width: 58px; height: 58px; }
+    .ut-nav__link { padding: 10px 8px; font-size: 14px; gap: 4px; }
+    .ut-nav__link::after { left: 8px; right: 8px; }
+    .ut-header__actions { gap: 6px; }
+    .ut-header .ut-btn--sm { padding: 10px 16px; font-size: 13.5px; }
+}
+/* Comfortable side spacing when the container fills the screen */
+@media (max-width: 1280px) {
+    .ut-body .container { padding-left: 24px; padding-right: 24px; }
+}
+@media (max-width: 575px) {
+    .ut-body .container { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 1023px) {
     .ut-nav, .ut-header__track { display: none; }
     .ut-burger { display: block; margin-left: 6px; }
     .ut-header__actions { margin-left: auto; }
+}
+@media (max-width: 1199px) {
+    .ut-topbar__tag, .ut-topbar__list li:nth-child(3) { display: none; }
     .ut-dest-grid, .ut-svc-grid { grid-template-columns: repeat(3, 1fr); }
     .ut-cat-grid { grid-template-columns: repeat(3, 1fr); }
     .ut-values { grid-template-columns: repeat(3, 1fr); }
@@ -703,6 +724,85 @@ textarea.ut-input { min-height: 130px; resize: vertical; }
 [data-bg] { opacity: 0 !important; }
 .ut-story__bg, .ut-cta__bg, .ut-page-hero__bg { transition: opacity .9s var(--ut-ease), transform 2s var(--ut-ease); }
 .ut-story { background-color: var(--ut-navy-2); }
+
+/* ==========================================================================
+   Laptop typography & spacing (≈1200–1536px, incl. scaled 1920px screens)
+   Base sizes are tuned for large monitors; laptops get calmer headings,
+   tighter sections and slightly smaller UI text.
+   ========================================================================== */
+@media (min-width: 992px) and (max-width: 1536px) {
+    body.ut-body { font-size: 15.5px; }
+    .ut-section { padding: 100px 0; }
+    .ut-section--tight { padding: 76px 0; }
+    .ut-head { margin-bottom: 46px; }
+    .ut-eyebrow { font-size: 12px; margin-bottom: 14px; }
+    .ut-title { font-size: 42px; margin-bottom: 16px; }
+    .ut-title--sm { font-size: 34px; }
+    .ut-lead { font-size: 17px; }
+
+    .ut-hero__inner { padding: 110px 0 150px; }
+    .ut-hero__eyebrow { font-size: 11.5px; margin-bottom: 22px; }
+    .ut-hero__title { font-size: 64px; margin-bottom: 20px; }
+    .ut-hero__text { font-size: 17.5px; margin-bottom: 32px; }
+    .ut-finder__field select { font-size: 15px; }
+
+    .ut-page-hero { padding: 90px 0 104px; }
+    .ut-page-hero h1 { font-size: 50px; }
+    .ut-page-hero p { font-size: 16.5px; }
+    .ut-quicknav a { padding: 18px 20px; font-size: 15px; }
+
+    .ut-cta { padding: 104px 0; }
+    .ut-cta h2 { font-size: 56px; }
+    .ut-cta p { font-size: 17px; }
+    .ut-cta strong.ut-cta__line { font-size: 18px; }
+
+    .ut-btn { padding: 14px 26px; font-size: 14.5px; }
+    .ut-band { padding: 64px 56px; }
+    .ut-checker { padding: 56px; }
+    .ut-story { min-height: 460px; }
+    .ut-story__body { padding: 48px; }
+    .ut-quote { font-size: 16.5px; }
+
+    .ut-dest { min-height: 270px; padding: 24px; }
+    .ut-dest h3 { font-size: 20px; margin-top: 22px; }
+    .ut-dest p { font-size: 14.5px; }
+    .ut-cat { padding: 18px; }
+    .ut-cat__icon { width: 50px; height: 50px; font-size: 20px; }
+    .ut-cat h3 { font-size: 15.5px; }
+    .ut-benefit { font-size: 15px; padding: 16px 18px; }
+    .ut-step h3 { font-size: 17px; }
+    .ut-step p { font-size: 14.5px; }
+    .ut-svc h3, .ut-svc--media h3 { font-size: 17.5px; }
+    .ut-svc p, .ut-svc--media p { font-size: 14.5px; }
+    .ut-value { padding: 28px 22px; }
+    .ut-value h3 { font-size: 16px; }
+    .ut-value p { font-size: 14px; }
+    .ut-mv { padding: 34px; }
+    .ut-mv h3 { font-size: 22px; }
+    .ut-mv p { font-size: 15.5px; }
+    .ut-card { padding: 28px; }
+    .ut-card h3 { font-size: 19px; }
+    .ut-card p { font-size: 15px; }
+    .ut-faq__q { font-size: 16px; padding: 20px 24px; }
+    .ut-faq__a p { font-size: 15px; }
+    .ut-form-card { padding: 36px; }
+    .ut-form-card__head h3 { font-size: 23px; }
+    .ut-input { min-height: 50px; font-size: 15px; }
+    .ut-job__head h3 { font-size: 19px; }
+    .ut-footer { padding-top: 76px; }
+    .ut-footer__top { gap: 40px; padding-bottom: 48px; }
+}
+
+/* Small laptops and scaled displays (≈1000–1280px) */
+@media (min-width: 992px) and (max-width: 1280px) {
+    .ut-title { font-size: 38px; }
+    .ut-title--sm { font-size: 31px; }
+    .ut-hero__title { font-size: 56px; }
+    .ut-page-hero h1 { font-size: 44px; }
+    .ut-cta h2 { font-size: 48px; }
+    .ut-section { padding: 88px 0; }
+    .ut-dest-grid, .ut-svc-grid { gap: 18px; }
+}
 
 /* ==========================================================================
    Mobile typography & spacing
