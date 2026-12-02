@@ -71,15 +71,6 @@
 
                 <h4 class="ut-timeline__title"><i class="fas fa-stream"></i> Progress Updates</h4>
                 <ol class="ut-timeline">
-                    @foreach($inquiry->updates as $update)
-                    <li class="ut-timeline__item {{$loop->first ? 'is-current' : ''}}">
-                        <div class="ut-timeline__meta">
-                            <span class="ut-timeline__status">{{$update->statusLabel()}}</span>
-                            <time datetime="{{$update->created_at->toIso8601String()}}">{{$update->created_at->format('d M Y, h:i A')}}</time>
-                        </div>
-                        @if($update->message)<p>{!! nl2br(e($update->message)) !!}</p>@endif
-                    </li>
-                    @endforeach
                     <li class="ut-timeline__item {{$inquiry->updates->isEmpty() ? 'is-current' : ''}}">
                         <div class="ut-timeline__meta">
                             <span class="ut-timeline__status">{{$statuses['new'] ?? 'Received'}}</span>
@@ -87,6 +78,15 @@
                         </div>
                         <p>Your request was submitted successfully and is waiting for review by our team.</p>
                     </li>
+                    @foreach($inquiry->updates->reverse() as $update)
+                    <li class="ut-timeline__item {{$loop->last ? 'is-current' : ''}}">
+                        <div class="ut-timeline__meta">
+                            <span class="ut-timeline__status">{{$update->statusLabel()}}</span>
+                            <time datetime="{{$update->created_at->toIso8601String()}}">{{$update->created_at->format('d M Y, h:i A')}}</time>
+                        </div>
+                        @if($update->message)<p>{!! nl2br(e($update->message)) !!}</p>@endif
+                    </li>
+                    @endforeach
                 </ol>
                 <p class="mt-3 mb-0" style="font-size:14px;color:var(--ut-muted)">This shows the status recorded by our team. Visa and employment decisions are made by the relevant authorities and employers.</p>
             </div>
