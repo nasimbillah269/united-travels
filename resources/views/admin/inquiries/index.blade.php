@@ -85,7 +85,13 @@
                             <td>{{collect([$inquiry->service, $inquiry->destination, $inquiry->category])->filter()->implode(' · ') ?: '—'}}</td>
                             <td><span class="badge badge-{{$badge[$inquiry->status] ?? 'secondary'}}">{{$inquiry->statusLabel()}}</span></td>
                             <td>{{$inquiry->created_at->format('d M Y, h:i A')}}</td>
-                            <td><a href="{{route('admin.inquiriesShow', $inquiry)}}" class="btn btn-sm btn-primary">Open</a></td>
+                            <td class="text-nowrap">
+                                <a href="{{route('admin.inquiriesShow', $inquiry)}}" class="btn btn-sm btn-primary">Open</a>
+                                <form action="{{route('admin.inquiriesDelete', $inquiry)}}" method="post" class="d-inline" onsubmit="return confirm('Delete inquiry {{$inquiry->reference}}? This cannot be undone.')">
+                                    @csrf
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete inquiry"><i class="fa fa-trash"></i> Delete</button>
+                                </form>
+                            </td>
                         </tr>
                         @empty
                         <tr><td colspan="8" class="text-center text-muted py-3">No inquiries found.</td></tr>
