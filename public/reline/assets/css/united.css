@@ -86,7 +86,7 @@ body.ut-body { overflow-x: clip; font-family: var(--ut-font); color: var(--ut-te
 
 /* ---------- Top bar & header ---------- */
 .ut-topbar { background: var(--ut-navy); color: rgba(255,255,255,.75); font-size: 13.5px; position: relative; z-index: 60; }
-.ut-topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; }
+.ut-topbar .container-fluid { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; }
 .ut-topbar a { color: rgba(255,255,255,.85); text-decoration: none; }
 .ut-topbar a:hover { color: var(--ut-gold); }
 .ut-topbar__list { display: flex; flex-wrap: wrap; gap: 26px; margin: 0; padding: 0; list-style: none; }
@@ -101,9 +101,9 @@ body.ut-body { overflow-x: clip; font-family: var(--ut-font); color: var(--ut-te
    and slides down in a compact form. A spacer (added by united.js) keeps the
    page from jumping when the header leaves the flow. */
 .ut-header { position: relative; z-index: 1000; background: #fff; border-bottom: 1px solid transparent; }
-.ut-header .container { display: flex; align-items: center; gap: 24px; min-height: 100px; }
+.ut-header .container-fluid { display: flex; align-items: center; gap: 24px; min-height: 100px; }
 .ut-header.is-sticky { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,.9); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border-color: var(--ut-line); box-shadow: 0 12px 36px -22px rgba(6, 41, 77, .45); animation: ut-header-in .6s var(--ut-ease) both; }
-.ut-header.is-sticky .container { min-height: 76px; }
+.ut-header.is-sticky .container-fluid { min-height: 76px; }
 .ut-header-spacer { display: none; }
 .ut-header-spacer.is-active { display: block; }
 @keyframes ut-header-in { from { transform: translateY(-105%); } to { transform: translateY(0); } }
@@ -631,7 +631,7 @@ textarea.ut-input { min-height: 130px; resize: vertical; }
 }
 /* Laptops and scaled displays: keep the full menu by shrinking logo and links */
 @media (min-width: 1024px) and (max-width: 1280px) {
-    .ut-header .container { gap: 14px; min-height: 92px; }
+    .ut-header .container-fluid { gap: 14px; min-height: 92px; }
     .ut-logo img { width: 84px; height: 84px; }
     .ut-header.is-sticky .ut-logo img { width: 58px; height: 58px; }
     .ut-nav__link { padding: 10px 8px; font-size: 14px; gap: 4px; }
@@ -660,6 +660,57 @@ textarea.ut-input { min-height: 130px; resize: vertical; }
 }
 @media (max-width: 575px) {
     .ut-header .ut-btn--sm i { display: none; }
+}
+/* Full-width header: side padding grows with the screen */
+.ut-topbar .container-fluid, .ut-header .container-fluid { padding-left: clamp(16px, 3vw, 56px); padding-right: clamp(16px, 3vw, 56px); }
+/* Desktop & laptop: word mark sits right beside the logo, menu stays on the right */
+@media (min-width: 1024px) {
+    .ut-logo { margin-right: -10px; }
+    @media (max-width: 1279px) { .ut-logo { margin-right: -2px; } }
+    .ut-wordmark { display: flex; flex-direction: column; justify-content: center; flex: 0 0 auto; text-decoration: none; line-height: 1; }
+    .ut-wordmark__name { font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif; font-weight: 400; font-size: 44px; line-height: .9; letter-spacing: .01em; color: #0B47C1; white-space: nowrap; }
+    .ut-wordmark__tag { margin-top: 4px; font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif; font-weight: 400; font-size: 19.5px; line-height: 1; letter-spacing: .035em; color: #5B2DB0; white-space: nowrap; }
+    .ut-header.is-sticky .ut-wordmark__name { font-size: 34px; }
+    .ut-header.is-sticky .ut-wordmark__tag { font-size: 15px; margin-top: 2px; }
+}
+@media (min-width: 1024px) and (max-width: 1440px) {
+    .ut-wordmark__name { font-size: 34px; }
+    .ut-wordmark__tag { font-size: 15px; }
+    .ut-header.is-sticky .ut-wordmark__name { font-size: 30px; }
+    .ut-header.is-sticky .ut-wordmark__tag { font-size: 13.3px; }
+}
+@media (min-width: 1024px) and (max-width: 1280px) {
+    .ut-logo img { width: 72px; height: 72px; }
+    .ut-wordmark__name, .ut-header.is-sticky .ut-wordmark__name { font-size: 27px; }
+    .ut-wordmark__tag, .ut-header.is-sticky .ut-wordmark__tag { font-size: 11.8px; margin-top: 2px; }
+}
+/* Fit logo + word mark + full menu + actions on one row at every desktop width */
+@media (min-width: 1024px) and (max-width: 1599px) {
+    .ut-header .container-fluid { gap: 16px; }
+    .ut-nav__list { gap: 0; }
+    .ut-nav__link { padding: 12px 9px; font-size: 14.5px; }
+    .ut-nav__link::after { left: 9px; right: 9px; }
+    .ut-header__track span { display: none; }
+    .ut-header__track { padding: 10px 4px; }
+}
+@media (min-width: 1024px) and (max-width: 1365px) {
+    .ut-nav__link { padding: 10px 7px; font-size: 14px; gap: 4px; }
+    .ut-nav__link::after { left: 7px; right: 7px; }
+    .ut-header .ut-btn--sm { padding: 10px 16px; font-size: 13.5px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .ut-topbar .container-fluid, .ut-header .container-fluid { padding-left: 16px; padding-right: 16px; }
+    .ut-header .container-fluid { gap: 10px; }
+    .ut-logo img, .ut-header.is-sticky .ut-logo img { width: 62px; height: 62px; }
+    .ut-wordmark__name, .ut-header.is-sticky .ut-wordmark__name { font-size: 24px; }
+    .ut-wordmark__tag, .ut-header.is-sticky .ut-wordmark__tag { font-size: 10.5px; }
+    .ut-nav__link { padding: 10px 6px; font-size: 13.5px; }
+    .ut-nav__link::after { left: 6px; right: 6px; }
+    .ut-header .ut-btn--sm { padding: 9px 13px; font-size: 13px; }
+    .ut-header .ut-btn--sm i { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .ut-nav__link .fa-chevron-down { display: none; }
 }
 /* Same word mark in the mobile menu (drawer) header */
 .ut-drawer__top { gap: 12px; }
@@ -852,8 +903,8 @@ textarea.ut-input { min-height: 130px; resize: vertical; }
 
     /* Top bar & header */
     .ut-topbar { font-size: 12.5px; }
-    .ut-topbar .container { min-height: 38px; }
-    .ut-header .container { min-height: 80px; gap: 12px; }
+    .ut-topbar .container-fluid { min-height: 38px; }
+    .ut-header .container-fluid { min-height: 80px; gap: 12px; }
     .ut-header .ut-btn--sm { padding: 9px 14px; font-size: 12.5px; }
     .ut-burger { width: 44px; height: 44px; }
     .ut-burger span:nth-child(1) { top: 15px; } .ut-burger span:nth-child(2) { top: 21px; } .ut-burger span:nth-child(3) { top: 27px; }

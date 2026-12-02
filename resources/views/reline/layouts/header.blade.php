@@ -26,7 +26,7 @@
 ])
 
 <div class="ut-topbar">
-    <div class="container">
+    <div class="container-fluid">
         <ul class="ut-topbar__list">
             <li><i class="fas fa-phone-alt"></i><a href="tel:{{preg_replace('/\s+/', '', $ut['contact']['hotline'])}}">Hotline {{$ut['contact']['hotline']}}</a></li>
             <li class="ut-hide-md"><i class="fas fa-envelope"></i><a href="mailto:{{$ut['contact']['email']}}">{{$ut['contact']['email']}}</a></li>
@@ -40,7 +40,7 @@
 </div>
 
 <header class="ut-header">
-    <div class="container">
+    <div class="container-fluid">
         <a href="{{route('index')}}" class="ut-logo" aria-label="{{$ut['brand']['name']}} home">
             <img src="{{asset($ut['brand']['logo'])}}" alt="{{$ut['brand']['name']}} logo" width="84" height="84" />
         </a>
