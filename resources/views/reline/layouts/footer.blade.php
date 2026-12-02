@@ -50,7 +50,7 @@
         </div>
 
         <div class="ut-footer__bottom">
-            <span>&copy; {{date('Y')}} United Travels. All Rights Reserved.</span>
+            <span>&copy; 2022 United Travels. All Rights Reserved.</span>
             <ul>
                 <li><a href="{{url('privacy-policy')}}">Privacy Policy</a></li>
                 <li><a href="{{url('terms-and-conditions')}}">Terms &amp; Conditions</a></li>

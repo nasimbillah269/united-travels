@@ -646,11 +646,27 @@ textarea.ut-input { min-height: 130px; resize: vertical; }
 @media (max-width: 575px) {
     .ut-body .container { padding-left: 16px; padding-right: 16px; }
 }
+/* Word mark between logo and actions (phones/tablets). The font size follows the
+   space left over (container query units), so it fills the gap without wrapping. */
+.ut-wordmark { display: none; }
 @media (max-width: 1023px) {
     .ut-nav, .ut-header__track { display: none; }
     .ut-burger { display: block; margin-left: 6px; }
     .ut-header__actions { margin-left: auto; }
+    .ut-wordmark { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1 1 auto; min-width: 0; container-type: inline-size; text-decoration: none; text-align: center; line-height: 1; }
+    .ut-wordmark + .ut-nav + .ut-header__actions, .ut-wordmark ~ .ut-header__actions { margin-left: 0; }
+    .ut-wordmark__name { font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif; font-weight: 400; font-size: min(20.5cqi, 52px); line-height: .92; letter-spacing: .01em; color: #0B47C1; white-space: nowrap; }
+    .ut-wordmark__tag { margin-top: .3em; font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif; font-weight: 400; font-size: min(9.6cqi, 23px); line-height: 1; letter-spacing: .03em; color: #5B2DB0; white-space: nowrap; }
 }
+@media (max-width: 575px) {
+    .ut-header .ut-btn--sm i { display: none; }
+}
+/* Same word mark in the mobile menu (drawer) header */
+.ut-drawer__top { gap: 12px; }
+.ut-drawer__top .ut-wordmark { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1 1 auto; min-width: 0; container-type: inline-size; text-decoration: none; text-align: center; line-height: 1; }
+.ut-drawer__top .ut-wordmark__name { font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif; font-size: min(18.5cqi, 38px); line-height: .92; letter-spacing: .01em; color: #0B47C1; white-space: nowrap; }
+.ut-drawer__top .ut-wordmark__tag { margin-top: .3em; font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif; font-size: min(8.7cqi, 17px); line-height: 1; letter-spacing: .03em; color: #5B2DB0; white-space: nowrap; }
+.ut-drawer__close { flex-shrink: 0; }
 @media (max-width: 1199px) {
     .ut-topbar__tag, .ut-topbar__list li:nth-child(3) { display: none; }
     .ut-dest-grid, .ut-svc-grid { grid-template-columns: repeat(3, 1fr); }

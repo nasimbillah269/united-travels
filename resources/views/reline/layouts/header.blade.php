@@ -45,6 +45,12 @@
             <img src="{{asset($ut['brand']['logo'])}}" alt="{{$ut['brand']['name']}} logo" width="84" height="84" />
         </a>
 
+        {{-- Word mark, shown on phones/tablets where the menu collapses into the burger --}}
+        <a href="{{route('index')}}" class="ut-wordmark" aria-hidden="true" tabindex="-1">
+            <span class="ut-wordmark__name">{{strtoupper($ut['brand']['name'])}}</span>
+            <span class="ut-wordmark__tag">{{strtoupper(str_replace(' • ', '•', $ut['brand']['tagline']))}}</span>
+        </a>
+
         <nav class="ut-nav" aria-label="Main navigation">
             <ul class="ut-nav__list">
                 <li class="ut-nav__item {{$isActive('/')}}"><a class="ut-nav__link" href="{{route('index')}}">Home</a></li>
@@ -120,6 +126,10 @@
     <div class="ut-drawer__panel">
         <div class="ut-drawer__top">
             <a href="{{route('index')}}" class="ut-logo"><img src="{{asset($ut['brand']['logo'])}}" alt="{{$ut['brand']['name']}}" /></a>
+            <a href="{{route('index')}}" class="ut-wordmark ut-wordmark--drawer" aria-hidden="true" tabindex="-1">
+                <span class="ut-wordmark__name">{{strtoupper($ut['brand']['name'])}}</span>
+                <span class="ut-wordmark__tag">{{strtoupper(str_replace(' • ', '•', $ut['brand']['tagline']))}}</span>
+            </a>
             <button type="button" class="ut-drawer__close" aria-label="Close menu"><i class="fas fa-times"></i></button>
         </div>
         <ul class="ut-drawer__nav">
