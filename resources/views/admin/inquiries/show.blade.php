@@ -47,7 +47,7 @@
             <div class="card">
                 <div class="card-header"><h4 class="card-title">Status</h4></div>
                 <div class="card-body">
-                    <p class="text-muted">The status label is what the client sees on the Track Application page.</p>
+                    <p class="text-muted">Status changes and messages to the client appear on the Track Application page as a timeline.</p>
                     <form action="{{route('admin.inquiriesUpdate', $inquiry)}}" method="post">
                         @csrf
                         <div class="form-group">
@@ -58,11 +58,37 @@
                             </select>
                         </div>
                         <div class="form-group">
+                            <label>Message to client <small class="text-muted">(shown on the Track Application page)</small></label>
+                            <textarea name="client_message" rows="3" class="form-control" maxlength="1000" placeholder="e.g. Your documents have been verified. Medical test is scheduled for next week.">{{old('client_message')}}</textarea>
+                        </div>
+                        <div class="form-group">
                             <label>Internal note (not shown to the client)</label>
                             <textarea name="admin_note" rows="5" class="form-control">{{old('admin_note', $inquiry->admin_note)}}</textarea>
                         </div>
                         <button class="btn btn-success">Save</button>
                     </form>
+                    <hr>
+                    <h6 class="mb-2" style="font-weight:700">Client timeline</h6>
+                    <ul class="list-unstyled mb-0">
+                        @foreach($inquiry->updates as $update)
+                        <li class="d-flex align-items-start py-2" style="border-bottom:1px solid #eef1f6;gap:10px">
+                            <div class="flex-grow-1">
+                                <span class="badge badge-light-primary">{{$update->statusLabel()}}</span>
+                                <small class="text-muted ml-1">{{$update->created_at->format('d M Y, h:i A')}}</small>
+                                @if($update->message)<div class="mt-1" style="font-size:13.5px">{!! nl2br(e($update->message)) !!}</div>@endif
+                            </div>
+                            <form action="{{route('admin.inquiriesUpdateDelete', [$inquiry, $update])}}" method="post" onsubmit="return confirm('Remove this update from the client timeline?')">
+                                @csrf
+                                <button class="btn btn-sm btn-link text-danger p-0" title="Remove"><i class="fa fa-trash"></i></button>
+                            </form>
+                        </li>
+                        @endforeach
+                        <li class="py-2">
+                            <span class="badge badge-light-secondary">Received</span>
+                            <small class="text-muted ml-1">{{$inquiry->created_at->format('d M Y, h:i A')}}</small>
+                            <div class="mt-1 text-muted" style="font-size:13.5px">Request submitted online.</div>
+                        </li>
+                    </ul>
                     <hr>
                     <form action="{{route('admin.inquiriesDelete', $inquiry)}}" method="post" onsubmit="return confirm('Delete this inquiry?')">
                         @csrf

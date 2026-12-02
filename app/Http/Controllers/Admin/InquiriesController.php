@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Inquiry;
+use App\Models\InquiryUpdate;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -32,18 +33,42 @@ class InquiriesController extends Controller
 
     public function show(Inquiry $inquiry)
     {
+        $inquiry->load('updates');
+
         return view(adminTheme().'inquiries.show', compact('inquiry'));
     }
 
     public function update(Request $r, Inquiry $inquiry)
     {
         $data = $r->validate([
-            'status'     => ['required', Rule::in(array_keys(config('united.inquiry_statuses')))],
-            'admin_note' => 'nullable|string|max:2000',
+            'status'         => ['required', Rule::in(array_keys(config('united.inquiry_statuses')))],
+            'client_message' => 'nullable|string|max:1000',
+            'admin_note'     => 'nullable|string|max:2000',
         ]);
-        $inquiry->update($data);
+        $message = trim((string) ($data['client_message'] ?? ''));
+        $statusChanged = $inquiry->status !== $data['status'];
+
+        $inquiry->update(['status' => $data['status'], 'admin_note' => $data['admin_note'] ?? null]);
+
+        // A status change or a message for the client becomes a timeline entry on the Track page.
+        if ($statusChanged || $message !== '') {
+            $inquiry->updates()->create([
+                'status'  => $data['status'],
+                'message' => $message ?: null,
+                'user_id' => auth()->id(),
+            ]);
+            $inquiry->touch();
+        }
 
         return back()->with('success', 'Inquiry '.$inquiry->reference.' updated.');
+    }
+
+    public function destroyUpdate(Inquiry $inquiry, InquiryUpdate $update)
+    {
+        abort_unless($update->inquiry_id === $inquiry->id, 404);
+        $update->delete();
+
+        return back()->with('success', 'Update removed from the client timeline.');
     }
 
     public function destroy(Inquiry $inquiry)

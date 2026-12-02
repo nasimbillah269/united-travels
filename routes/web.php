@@ -200,6 +200,7 @@ Route::get('/inquiries',[InquiriesController::class,'index'])->name('inquiries')
 Route::get('/inquiries/{inquiry}',[InquiriesController::class,'show'])->name('inquiriesShow');
 Route::post('/inquiries/{inquiry}',[InquiriesController::class,'update'])->name('inquiriesUpdate');
 Route::post('/inquiries-delete/{inquiry}',[InquiriesController::class,'destroy'])->name('inquiriesDelete');
+Route::post('/inquiries/{inquiry}/updates/{update}/delete',[InquiriesController::class,'destroyUpdate'])->name('inquiriesUpdateDelete');
 
 
 

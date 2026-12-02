@@ -13,6 +13,12 @@ class Inquiry extends Model
         return ['details' => 'array'];
     }
 
+    /** Client-visible progress history, newest first. */
+    public function updates()
+    {
+        return $this->hasMany(InquiryUpdate::class)->latest('id');
+    }
+
     public function typeLabel(): string
     {
         return config('united.inquiry_types.'.$this->type, ucfirst($this->type));
